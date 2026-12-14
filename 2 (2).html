@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บทเรียนและแบบทดสอบออนไลน์ บทที่ 2 (40 ข้อ)</title>
+    <!-- นำเข้า Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- นำเข้า Google Fonts: Prompt และ Sarabun สำหรับภาษาไทยที่อ่านง่าย สบายตา -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- นำเข้า FontAwesome สำหรับไอคอน -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        body: ['Sarabun', 'sans-serif'],
+                    },
+                    colors: {
+                        pastelPink: {
+                            50: '#FFF5F7',
+                            100: '#FFE4E8',
+                            200: '#FECDD3',
+                            300: '#FDA4AF',
+                            400: '#FB7185',
+                            500: '#F43F5E',
+                        },
+                        pastelBlue: {
+                            50: '#F0F9FF',
+                            100: '#E0F2FE',
+                            200: '#BAE6FD',
+                            300: '#7DD3FC',
+                            400: '#38BDF8',
+                            500: '#0EA5E9',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #FFF5F7 0%, #FFFFFF 50%, #F0F9FF 100%);
+            min-height: 100vh;
+            color: #334155;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            border: 2px solid #FFE4E8;
+            box-shadow: 0 10px 25px -5px rgba(244, 63, 94, 0.08), 0 8px 10px -6px rgba(14, 165, 233, 0.08);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #FFF5F7;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #FECDD3;
+            border-radius: 9999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #FDA4AF;
+        }
+        /* ปรับขนาดตัวอักษรให้อ่านง่าย ชัดเจน ไม่เล็กเกินไป */
+        .readable-text {
+            font-size: 1.125rem; /* 18px */
+            line-height: 1.75;
+        }
+        @media (max-width: 640px) {
+            .readable-text {
+                font-size: 1.05rem; /* 16.8px */
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-pastelPink-200 selection:text-slate-800">
+
+    <!-- แถบแจ้งเตือนด้านบน (Custom Toast / Modal แทนการใช้ alert) -->
+    <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4 transition-opacity">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 border-2 border-pastelPink-200 shadow-2xl transform transition-all scale-100">
+            <div id="modalIcon" class="w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl bg-pastelPink-100 text-pastelPink-500">
+                <i class="fa-solid fa-circle-exclamation"></i>
+            </div>
+            <h3 id="modalTitle" class="text-2xl font-bold text-center text-slate-800 mb-2">แจ้งเตือน</h3>
+            <p id="modalMessage" class="text-center text-slate-600 readable-text mb-6">ข้อความแจ้งเตือน</p>
+            <div id="modalActions" class="flex flex-col sm:flex-row gap-3 justify-center">
+                <button id="modalCloseBtn" class="w-full py-3 px-6 rounded-2xl bg-gradient-to-r from-pastelPink-400 to-pastelBlue-400 text-white font-semibold text-lg shadow-md hover:opacity-95 transition">
+                    ตกลง
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ส่วนหัวเว็บไซต์ -->
+    <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-pastelPink-100 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pastelPink-300 to-pastelBlue-300 flex items-center justify-center text-white text-2xl shadow-sm">
+                    <i class="fa-solid fa-book-open-reader"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold bg-gradient-to-r from-pastelPink-500 to-pastelBlue-500 bg-clip-text text-transparent">
+                        Unit 2: Deepening Understanding
+                    </h1>
+                    <p class="text-sm sm:text-base text-slate-500 font-medium">สรุปเนื้อหาบทที่ 2 และแบบทดสอบออนไลน์ (40 ข้อ)</p>
+                </div>
+            </div>
+            <div id="studentBadge" class="hidden items-center gap-2 bg-pastelBlue-50 border border-pastelBlue-200 px-4 py-2 rounded-2xl text-slate-700 font-medium text-base">
+                <i class="fa-solid fa-user-graduate text-pastelBlue-500"></i>
+                <span id="badgeText"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- พื้นที่เนื้อหาหลัก -->
+    <main class="max-w-5xl mx-auto px-4 py-8 sm:py-10">
+
+        <!-- ขั้นตอนที่ 1: ลงทะเบียนนักเรียน & อ่านสรุปบทเรียน -->
+        <section id="step1Section" class="space-y-8">
+            
+            <!-- กล่องลงทะเบียนข้อมูลนักเรียน -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8">
+                <div class="flex items-center gap-3 mb-6 pb-4 border-b border-pastelPink-100">
+                    <span class="w-10 h-10 rounded-xl bg-pastelPink-100 text-pastelPink-500 flex items-center justify-center font-bold text-xl">1</span>
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800">ข้อมูลผู้เข้าสอบ</h2>
+                        <p class="text-slate-500 text-base">กรุณากรอกชื่อ-นามสกุล ชั้น และเลขที่ให้ถูกต้อง (ทำได้เพียง 1 ครั้งเท่านั้น)</p>
+                    </div>
+                </div>
+
+                <form id="studentForm" class="grid grid-cols-1 md:grid-cols-12 gap-5">
+                    <div class="md:col-span-6">
+                        <label for="studentName" class="block text-base font-semibold text-slate-700 mb-2">
+                            <i class="fa-solid fa-signature text-pastelPink-400 mr-1"></i> ชื่อ - นามสกุล <span class="text-rose-500">*</span>
+                        </label>
+                        <input type="text" id="studentName" required placeholder="เช่น นางสาวใจดี เรียนเก่ง" 
+                            class="w-full px-4 py-3.5 rounded-2xl border-2 border-pastelPink-200 focus:border-pastelBlue-400 focus:outline-none text-lg bg-white transition">
+                    </div>
+
+                    <div class="md:col-span-3">
+                        <label for="studentClass" class="block text-base font-semibold text-slate-700 mb-2">
+                            <i class="fa-solid fa-users-rectangle text-pastelBlue-400 mr-1"></i> ชั้นมัธยมศึกษาปีที่ <span class="text-rose-500">*</span>
+                        </label>
+                        <select id="studentClass" required 
+                            class="w-full px-4 py-3.5 rounded-2xl border-2 border-pastelPink-200 focus:border-pastelBlue-400 focus:outline-none text-lg bg-white transition">
+                            <option value="">-- เลือกห้อง --</option>
+                            <option value="4/1">ม.4/1</option>
+                            <option value="4/2">ม.4/2</option>
+                            <option value="4/3">ม.4/3</option>
+                            <option value="4/4">ม.4/4</option>
+                            <option value="4/5">ม.4/5</option>
+                        </select>
+                    </div>
+
+                    <div class="md:col-span-3">
+                        <label for="studentNumber" class="block text-base font-semibold text-slate-700 mb-2">
+                            <i class="fa-solid fa-hashtag text-pastelPink-400 mr-1"></i> เลขที่ <span class="text-rose-500">*</span>
+                        </label>
+                        <input type="number" id="studentNumber" min="1" max="60" required placeholder="1 - 50" 
+                            class="w-full px-4 py-3.5 rounded-2xl border-2 border-pastelPink-200 focus:border-pastelBlue-400 focus:outline-none text-lg bg-white transition">
+                    </div>
+                </form>
+
+                <!-- แจ้งเตือนหากตรวจพบว่าเคยสอบไปแล้ว -->
+                <div id="alreadyTakenBox" class="hidden mt-6 p-5 rounded-2xl bg-rose-50 border-2 border-rose-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-3 text-rose-700">
+                        <i class="fa-solid fa-lock text-2xl"></i>
+                        <div>
+                            <p class="font-bold text-lg">ข้อมูลนี้ได้ทำการส่งข้อสอบเรียบร้อยแล้ว!</p>
+                            <p class="text-base">ระบบอนุญาตให้ทำแบบทดสอบได้เพียง 1 ครั้งต่อคน หากต้องการดูใบคะแนนเดิมสามารถกดปุ่มด้านขวา</p>
+                        </div>
+                    </div>
+                    <button type="button" id="viewPreviousScoreBtn" class="shrink-0 px-5 py-3 rounded-xl bg-rose-500 text-white font-semibold hover:bg-rose-600 transition shadow">
+                        <i class="fa-solid fa-award mr-1"></i> ดูผลคะแนนเดิม
+                    </button>
+                </div>
+            </div>
+
+            <!-- กล่องสรุปบทเรียน บทที่ 2 -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border-pastelBlue-200">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-pastelBlue-100">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-pastelBlue-100 text-pastelBlue-500 flex items-center justify-center font-bold text-xl">2</span>
+                        <div>
+                            <h2 class="text-2xl font-bold text-slate-800">สรุปสาระสำคัญ บทที่ 2 (Deepening Understanding)</h2>
+                            <p class="text-slate-500 text-base">ทบทวนเนื้อหาด้านล่างให้เข้าใจก่อนกดปุ่มเริ่มทำแบบทดสอบ</p>
+                        </div>
+                    </div>
+                    <a href="https://pinyapateng.github.io/unit2.2.69deepeningunderstanding/" target="_blank" rel="noopener noreferrer" 
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-pastelBlue-50 text-pastelBlue-600 border border-pastelBlue-200 hover:bg-pastelBlue-100 transition text-base font-medium">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> เปิดดูหน้าเว็บสื่อการสอนต้นฉบับ
+                    </a>
+                </div>
+
+                <!-- เนื้อหาสรุปแบ่งเป็นหัวข้อชัดเจน -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 readable-text">
+                    
+                    <!-- การ์ดที่ 1: Reading Comprehension & Main Idea -->
+                    <div class="bg-pastelPink-50/70 rounded-2xl p-5 border border-pastelPink-200">
+                        <h3 class="text-xl font-bold text-pastelPink-500 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-magnifying-glass"></i> 1. การอ่านเพื่อความเข้าใจเชิงลึก (Deepening Understanding)
+                        </h3>
+                        <ul class="space-y-2.5 text-slate-700 list-disc pl-5">
+                            <li><strong>Main Idea (ใจความสำคัญ):</strong> ประโยคหรือแนวคิดหลักที่ผู้เขียนต้องการสื่อ มักอยู่ในประโยคแรก (Topic Sentence) หรือประโยคสรุปท้ายย่อหน้า</li>
+                            <li><strong>Supporting Details (รายละเอียดสนับสนุน):</strong> ข้อมูล ตัวอย่าง สถิติ หรือคำอธิบายที่ขยายความ Main Idea ให้ชัดเจนขึ้น</li>
+                            <li><strong>Inference (การอนุมาน/ตีความ):</strong> การสรุปความหมายที่ซ่อนอยู่โดยอาศัยเบาะแสจากบริบท (Context Clues) ร่วมกับความรู้เดิม</li>
+                            <li><strong>Skimming & Scanning:</strong> Skimming คือการอ่านผ่านๆ เพื่อหาภาพรวม ส่วน Scanning คือการกวาดสายตาหาข้อมูลเฉพาะเจาะจง (เช่น ตัวเลข ชื่อ วันที่)</li>
+                        </ul>
+                    </div>
+
+                    <!-- การ์ดที่ 2: Context Clues & Vocabulary -->
+                    <div class="bg-pastelBlue-50/70 rounded-2xl p-5 border border-pastelBlue-200">
+                        <h3 class="text-xl font-bold text-pastelBlue-500 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-spell-check"></i> 2. การเดาความหมายจากบริบท (Context Clues)
+                        </h3>
+                        <ul class="space-y-2.5 text-slate-700 list-disc pl-5">
+                            <li><strong>Definition / Restatement:</strong> มีคำแปลหรือคำอธิบายในประโยค มักใช้คำเชื่อมเช่น <em>means, is defined as, or, in other words</em></li>
+                            <li><strong>Synonym (คำความหมายเหมือนกัน):</strong> ใช้คำที่มีความหมายใกล้เคียงกันมาขยายความ</li>
+                            <li><strong>Antonym / Contrast (คำตรงข้าม):</strong> สังเกตคำเชื่อมแสดงความขัดแย้ง เช่น <em>however, although, but, unlike, on the other hand</em></li>
+                            <li><strong>Example Clues:</strong> การยกตัวอย่างประกอบ มักพบคำว่า <em>such as, for example, for instance, including</em></li>
+                        </ul>
+                    </div>
+
+                    <!-- การ์ดที่ 3: Grammar Focus (Tenses & Connectors) -->
+                    <div class="bg-pastelBlue-50/70 rounded-2xl p-5 border border-pastelBlue-200">
+                        <h3 class="text-xl font-bold text-pastelBlue-500 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-language"></i> 3. ไวยากรณ์สำคัญในบทเรียน (Grammar Focus)
+                        </h3>
+                        <ul class="space-y-2.5 text-slate-700 list-disc pl-5">
+                            <li><strong>Present Perfect (S + has/have + V.3):</strong> ใช้กับเหตุการณ์ที่เกิดในอดีตและดำเนินต่อเนื่องมาถึงปัจจุบัน หรือเพิ่งจบลง (คำบอกเวลา: <em>since, for, already, yet, recently</em>)</li>
+                            <li><strong>Past Simple (S + V.2):</strong> ใช้กับเหตุการณ์ที่เกิดขึ้นและจบสิ้นไปแล้วในอดีตอย่างชัดเจน (เช่น <em>yesterday, last year, in 2020</em>)</li>
+                            <li><strong>Passive Voice (S + V.to be + V.3):</strong> ประธานเป็นผู้ถูกกระทำ เน้นที่การกระทำหรือผู้ถูกกระทำมากกว่าผู้กระทำ</li>
+                            <li><strong>Relative Pronouns:</strong> <em>who</em> (ใช้กับคน), <em>which</em> (ใช้กับสิ่งของ/สัตว์), <em>where</em> (สถานที่), <em>whose</em> (แสดงความเป็นเจ้าของ)</li>
+                        </ul>
+                    </div>
+
+                    <!-- การ์ดที่ 4: คำศัพท์สำคัญ (Key Vocabulary) -->
+                    <div class="bg-pastelPink-50/70 rounded-2xl p-5 border border-pastelPink-200">
+                        <h3 class="text-xl font-bold text-pastelPink-500 mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-book-bookmark"></i> 4. คำศัพท์สำคัญประจำบทที่ 2 (Key Vocabulary)
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-slate-700 text-base">
+                            <div class="bg-white/80 p-2.5 rounded-xl border border-pastelPink-100"><strong>Analyze (v.):</strong> วิเคราะห์</div>
+                            <div class="bg-white/80 p-2.5 rounded-xl border border-pastelPink-100"><strong>Perspective (n.):</strong> มุมมอง, ทัศนคติ</div>
+                            <div class="bg-white/80 p-2.5 rounded-xl border border-pastelPink-100"><strong>Significant (adj.):</strong> สำคัญ, มีนัยสำคัญ</div>
+                            <div class="bg-white/80 p-2.5 rounded-xl border border-pastelPink-100"><strong>Interpret (v.):</strong> ตีความ, แปลความหมาย</div>
+                            <div class="bg-white/80 p-2.5 rounded-xl border border-pastelPink-100"><strong>Evidence (n.):</strong> หลักฐาน, ข้อมูลอ้างอิง</div>
+                            <div class="bg-white/80 p-2.5 rounded-xl border border-pastelPink-100"><strong>Conclusion (n.):</strong> บทสรุป, ข้อสรุป</div>
+                            <div class="bg-white/80 p-2.5 rounded-xl border border-pastelPink-100"><strong>Comprehend (v.):</strong> เข้าใจอย่างถ่องแท้</div>
+                            <div class="bg-white/80 p-2.5 rounded-xl border border-pastelPink-100"><strong>Influence (v./n.):</strong> มีอิทธิพลต่อ</div>
+                        </div>
+                    </div>
+
+                    <!-- การ์ดที่ 5: Literary Elements & Figurative Language (Simile, Metaphor, Theme, Character) -->
+                    <div class="md:col-span-2 bg-gradient-to-r from-pastelPink-50/90 via-white to-pastelBlue-50/90 rounded-2xl p-6 border-2 border-pastelPink-200 shadow-sm">
+                        <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-feather-pointed text-pastelPink-500"></i> 5. องค์ประกอบวรรณกรรมและโวหารภาพพจน์ (Literary Elements & Figurative Language)
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-slate-700">
+                            <div class="bg-white p-4 rounded-xl border border-pastelPink-100">
+                                <p class="font-bold text-pastelPink-600 text-lg mb-1"><i class="fa-solid fa-equals mr-1"></i> Simile (อุปมา - การเปรียบเทียบโดยใช้คำเชื่อม)</p>
+                                <p class="text-base">การเปรียบเทียบสิ่งสองสิ่งที่มีลักษณะเหมือนกัน โดยใช้คำว่า <strong>"like"</strong> หรือ <strong>"as ... as"</strong></p>
+                                <p class="text-sm text-slate-500 mt-1 italic">ตัวอย่าง: "He runs <u>as fast as</u> a cheetah." / "Her smile shines <u>like</u> the sun."</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-pastelBlue-100">
+                                <p class="font-bold text-pastelBlue-600 text-lg mb-1"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Metaphor (อุปลักษณ์ - การเปรียบเทียบเป็นสิ่งนั้นเลย)</p>
+                                <p class="text-base">การเปรียบเทียบสิ่งหนึ่งเป็นอีกสิ่งหนึ่งโดยตรง <strong>ไม่ใช้</strong>คำว่า like หรือ as (มักใช้ Verb to be: is, am, are, was, were)</p>
+                                <p class="text-sm text-slate-500 mt-1 italic">ตัวอย่าง: "Time <u>is</u> a thief." / "The classroom <u>was</u> a zoo."</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-pastelBlue-100">
+                                <p class="font-bold text-pastelBlue-600 text-lg mb-1"><i class="fa-solid fa-lightbulb mr-1"></i> Theme (แก่นเรื่อง / ข้อคิดสำคัญ)</p>
+                                <p class="text-base">แนวคิดหลัก ข้อคิดสอนใจ หรือสารสำคัญ (Moral/Message) ที่ผู้เขียนต้องการสื่อผ่านเรื่องราว ไม่ใช่แค่เรื่องย่อ (Plot)</p>
+                                <p class="text-sm text-slate-500 mt-1 italic">ตัวอย่าง: ความซื่อสัตย์ (Honesty), มิตรภาพ (Friendship), ความพยายามอยู่ที่ไหนความสำเร็จอยู่ที่นั่น</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-pastelPink-100">
+                                <p class="font-bold text-pastelPink-600 text-lg mb-1"><i class="fa-solid fa-masks-theater mr-1"></i> Character (ตัวละครและลักษณะนิสัย)</p>
+                                <p class="text-base">บุคคลหรือสัตว์ที่ดำเนินเรื่อง แบ่งเป็น <strong>Protagonist</strong> (ตัวละครเอก/ฝ่ายดี) และ <strong>Antagonist</strong> (ตัวละครฝ่ายตรงข้าม) โดยวิเคราะห์นิสัย (Character Traits) จากคำพูดและการกระทำ</p>
+                            </div>
+                        </div>
+
+                        <!-- ตัวอย่างนิทานสั้นประกอบบทเรียน (Short Fable Example) -->
+                        <div class="mt-5 bg-white/95 rounded-2xl p-5 border border-pastelBlue-200">
+                            <h4 class="font-bold text-lg text-pastelBlue-600 mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-book-open"></i> ตัวอย่างนิทานสั้น (Sample Short Fable): "The Wind and the Sun"
+                            </h4>
+                            <p class="text-slate-700 leading-relaxed mb-3 font-body text-lg">
+                                "The Wind and the Sun argued about who was stronger. The Wind blew <strong>as fiercely as an angry beast</strong> (Simile), trying to tear a traveler's coat off, yet the man only wrapped it tighter. Then the Sun smiled gently; <strong>his warmth was a golden blanket</strong> (Metaphor) that soon made the traveler take off his coat."
+                            </p>
+                            <div class="flex flex-wrap gap-2 text-sm">
+                                <span class="px-3 py-1 rounded-lg bg-pastelPink-100 text-pastelPink-700 font-semibold">Characters: The Wind, The Sun, The Traveler</span>
+                                <span class="px-3 py-1 rounded-lg bg-pastelBlue-100 text-pastelBlue-700 font-semibold">Theme: Kindness and persuasion are stronger than force.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ปุ่มเริ่มทำข้อสอบ -->
+                <div class="mt-8 pt-6 border-t border-slate-100 flex flex-col items-center">
+                    <p class="text-slate-600 text-base mb-4 text-center">
+                        <i class="fa-solid fa-circle-info text-pastelBlue-500 mr-1"></i>
+                        เมื่อกดปุ่มเริ่มทำข้อสอบ กรุณาทำจนครบทั้ง 40 ข้อ และกดส่งคำตอบเพียงครั้งเดียว
+                    </p>
+                    <button type="button" id="startExamBtn" 
+                        class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-pastelPink-400 via-rose-400 to-pastelBlue-400 text-white font-bold text-xl shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.99] transition flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-pen-to-square"></i> เริ่มทำแบบทดสอบ 40 ข้อ
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ขั้นตอนที่ 2: หน้าทำแบบทดสอบ 40 ข้อ -->
+        <section id="step2Section" class="hidden space-y-8">
+            
+            <!-- แถบแสดงความคืบหน้าการทำข้อสอบ -->
+            <div class="glass-card rounded-2xl p-4 sm:p-5 sticky top-20 z-20 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <span class="px-3.5 py-1.5 rounded-xl bg-pastelPink-100 text-pastelPink-600 font-bold text-base">
+                        ทำแล้ว <span id="answeredCount">0</span> / 40 ข้อ
+                    </span>
+                    <div class="hidden sm:block w-48 h-3 bg-slate-100 rounded-full overflow-hidden">
+                        <div id="progressBar" class="h-full bg-gradient-to-r from-pastelPink-400 to-pastelBlue-400 transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 text-sm sm:text-base text-slate-600">
+                    <span class="inline-block w-3 h-3 rounded-full bg-pastelPink-400"></span> ตอนที่ 1: ตัวเลือก (25 ข้อ)
+                    <span class="inline-block w-3 h-3 rounded-full bg-pastelBlue-400 ml-2"></span> ตอนที่ 2: จับคู่ (10 ข้อ)
+                    <span class="inline-block w-3 h-3 rounded-full bg-purple-400 ml-2"></span> ตอนที่ 3: เติมคำ (5 ข้อ)
+                </div>
+            </div>
+
+            <!-- แบบฟอร์มข้อสอบ -->
+            <form id="examForm" class="space-y-10">
+                
+                <!-- ตอนที่ 1: แบบปรนัย 4 ตัวเลือก (ข้อ 1 - 25) -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 border-pastelPink-200">
+                    <div class="mb-6 pb-4 border-b border-pastelPink-100">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-pastelPink-100 text-pastelPink-600 font-bold text-sm mb-2">Part 1: Multiple Choice & Short Literature</span>
+                        <h3 class="text-2xl font-bold text-slate-800">ตอนที่ 1: ข้อสอบแบบเลือกตอบและอ่านวรรณกรรมสั้น (ข้อ 1 - 25)</h3>
+                        <p class="text-slate-600 text-base">คำชี้แจง: จงเลือกคำตอบที่ถูกต้องที่สุดเพียงข้อเดียว (ข้อละ 1 คะแนน)</p>
+                    </div>
+
+                    <!-- บทอ่านนิทานสั้นสำหรับข้อ 16 - 25 -->
+                    <div class="mb-8 p-6 rounded-2xl bg-gradient-to-br from-pastelBlue-50 to-pastelPink-50 border-2 border-pastelBlue-200 shadow-sm">
+                        <div class="flex items-center gap-2 text-pastelBlue-600 font-bold text-lg mb-2">
+                            <i class="fa-solid fa-scroll"></i>
+                            <span>Reading Passage (สำหรับตอบคำถามข้อ 16 - 25): "The Bamboo and the Oak Tree"</span>
+                        </div>
+                        <p class="font-body text-slate-800 text-lg leading-relaxed bg-white/85 p-4 rounded-xl border border-pastelBlue-100">
+                            Beside a quiet river stood a mighty Oak tree and a slender Bamboo. The Oak was proud and boastful; <strong>his trunk was a solid stone tower</strong> that never moved. Looking down at the Bamboo, the Oak laughed, "You bend <strong>like a weak feather</strong> whenever the breeze blows!" The Bamboo remained humble and replied softly, "Bending does not mean breaking." One night, a violent storm struck the valley. The wind roared <strong>as loud as thunder</strong>. The rigid Oak refused to bend and snapped in half, while the flexible Bamboo bowed gracefully with the wind and survived until morning.
+                        </p>
+                    </div>
+
+                    <div id="part1Container" class="space-y-6"></div>
+                </div>
+
+                <!-- ตอนที่ 2: แบบจับคู่ (ข้อ 26 - 35) -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 border-pastelBlue-200">
+                    <div class="mb-6 pb-4 border-b border-pastelBlue-100">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-pastelBlue-100 text-pastelBlue-600 font-bold text-sm mb-2">Part 2: Matching</span>
+                        <h3 class="text-2xl font-bold text-slate-800">ตอนที่ 2: ข้อสอบแบบจับคู่ความหมาย (ข้อ 26 - 35)</h3>
+                        <p class="text-slate-600 text-base">คำชี้แจง: เลือกตัวอักษร A - J ที่มีความหมายหรือคำอธิบายสัมพันธ์กับคำศัพท์/สำนวนทางด้านซ้ายมือ (ข้อละ 1 คะแนน)</p>
+                    </div>
+
+                    <!-- กล่องแสดงตัวเลือก A - J ให้อ่านง่าย -->
+                    <div class="bg-pastelBlue-50/80 border-2 border-pastelBlue-200 rounded-2xl p-5 mb-6">
+                        <h4 class="font-bold text-lg text-pastelBlue-600 mb-3"><i class="fa-solid fa-list-ul mr-2"></i>ตัวเลือกสำหรับจับคู่ (Options A - J)</h4>
+                        <div id="matchingOptionsLegend" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-base text-slate-700"></div>
+                    </div>
+
+                    <div id="part2Container" class="space-y-4"></div>
+                </div>
+
+                <!-- ตอนที่ 3: แบบเติมคำลงในช่องว่าง (ข้อ 36 - 40) -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 border-purple-200">
+                    <div class="mb-6 pb-4 border-b border-purple-100">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-purple-100 text-purple-600 font-bold text-sm mb-2">Part 3: Fill in the Blanks</span>
+                        <h3 class="text-2xl font-bold text-slate-800">ตอนที่ 3: ข้อสอบแบบเติมคำในช่องว่าง (ข้อ 36 - 40)</h3>
+                        <p class="text-slate-600 text-base">คำชี้แจง: เลือกคำศัพท์จากคลังคำศัพท์ด้านล่างพิมพ์เติมลงในช่องว่างให้ถูกต้องตามหลักไวยากรณ์และความหมาย (ข้อละ 1 คะแนน)</p>
+                    </div>
+
+                    <!-- คลังคำศัพท์ (Word Bank) -->
+                    <div class="bg-pastelPink-50/80 border-2 border-pastelPink-200 rounded-2xl p-5 mb-6">
+                        <h4 class="font-bold text-lg text-pastelPink-600 mb-2"><i class="fa-solid fa-box-open mr-2"></i>คลังคำศัพท์ (Word Bank)</h4>
+                        <p class="text-sm text-slate-500 mb-3">* สามารถคลิกที่คำศัพท์เพื่อคัดลอก หรือพิมพ์คำตอบลงในช่องว่างได้โดยตรง (ระบบไม่นับตัวพิมพ์เล็ก-ใหญ่)</p>
+                        <div id="wordBankContainer" class="flex flex-wrap gap-2.5"></div>
+                    </div>
+
+                    <div id="part3Container" class="space-y-6"></div>
+                </div>
+
+                <!-- ปุ่มส่งข้อสอบ -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 text-center">
+                    <p class="text-lg text-slate-700 font-medium mb-4">
+                        กรุณาตรวจสอบคำตอบให้ครบทั้ง 40 ข้อก่อนกดส่ง เมื่อกดส่งแล้วจะไม่สามารถกลับมาแก้ไขได้อีก
+                    </p>
+                    <button type="submit" id="submitExamBtn"
+                        class="w-full sm:w-auto px-12 py-4 rounded-2xl bg-gradient-to-r from-pastelBlue-500 to-pastelPink-500 text-white font-bold text-xl shadow-lg hover:shadow-xl hover:scale-[1.02] transition flex items-center justify-center gap-3 mx-auto">
+                        <i class="fa-solid fa-paper-plane"></i> ส่งกระดาษคำตอบ (Submit Exam)
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- ขั้นตอนที่ 3: หน้าแสดงผลคะแนน (สำหรับแคปหน้าจอส่งครู) -->
+        <section id="step3Section" class="hidden">
+            <div id="scoreCardCapture" class="max-w-2xl mx-auto bg-white rounded-3xl border-4 border-pastelPink-200 shadow-2xl overflow-hidden">
+                <!-- แถบหัวบัตรคะแนน -->
+                <div class="bg-gradient-to-r from-pastelPink-400 via-rose-300 to-pastelBlue-400 p-6 sm:p-8 text-white text-center relative">
+                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-white/25 backdrop-blur-sm text-3xl mb-3 shadow-inner">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-wide">ใบรายงานผลการทดสอบ</h2>
+                    <p class="text-white/95 text-lg mt-1">บทที่ 2: Deepening Understanding (40 ข้อ)</p>
+                </div>
+
+                <!-- รายละเอียดผู้เข้าสอบและคะแนน -->
+                <div class="p-6 sm:p-8 space-y-6">
+                    
+                    <!-- กล่องข้อมูลนักเรียน -->
+                    <div class="bg-pastelBlue-50/70 rounded-2xl p-5 border border-pastelBlue-200 space-y-3 text-lg">
+                        <div class="flex flex-col sm:flex-row sm:justify-between border-b border-pastelBlue-100 pb-2.5">
+                            <span class="text-slate-500 font-medium">ชื่อ - นามสกุล:</span>
+                            <span id="resName" class="font-bold text-slate-800 text-xl">-</span>
+                        </div>
+                        <div class="flex justify-between border-b border-pastelBlue-100 pb-2.5">
+                            <span class="text-slate-500 font-medium">ระดับชั้น:</span>
+                            <span id="resClass" class="font-bold text-pastelBlue-600 text-xl">-</span>
+                        </div>
+                        <div class="flex justify-between border-b border-pastelBlue-100 pb-2.5">
+                            <span class="text-slate-500 font-medium">เลขที่:</span>
+                            <span id="resNumber" class="font-bold text-pastelPink-600 text-xl">-</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:justify-between">
+                            <span class="text-slate-500 font-medium">วัน-เวลาที่ส่งข้อสอบ:</span>
+                            <span id="resTimestamp" class="font-semibold text-slate-700 text-base">-</span>
+                        </div>
+                    </div>
+
+                    <!-- กล่องคะแนนรวม -->
+                    <div class="bg-gradient-to-br from-pastelPink-50 to-pastelBlue-50 rounded-3xl p-6 border-2 border-pastelPink-200 text-center">
+                        <p class="text-slate-600 font-semibold text-lg mb-1">คะแนนรวมที่ได้</p>
+                        <div class="flex items-baseline justify-center gap-2 my-2">
+                            <span id="resTotalScore" class="text-6xl sm:text-7xl font-extrabold bg-gradient-to-r from-pastelPink-500 to-pastelBlue-500 bg-clip-text text-transparent">0</span>
+                            <span class="text-2xl sm:text-3xl font-bold text-slate-400">/ 40</span>
+                        </div>
+                        <div id="resGradeBadge" class="inline-block mt-2 px-5 py-1.5 rounded-full text-base font-bold bg-emerald-100 text-emerald-700">
+                            ผ่านเกณฑ์การประเมิน
+                        </div>
+                    </div>
+
+                    <!-- คะแนนแยกตามรายตอน -->
+                    <div class="grid grid-cols-3 gap-3 text-center">
+                        <div class="bg-pastelPink-50/60 p-3.5 rounded-2xl border border-pastelPink-100">
+                            <p class="text-sm text-slate-500 font-medium">ตอนที่ 1 (ตัวเลือก)</p>
+                            <p class="text-xl font-bold text-slate-800 mt-1"><span id="resPart1">0</span> / 25</p>
+                        </div>
+                        <div class="bg-pastelBlue-50/60 p-3.5 rounded-2xl border border-pastelBlue-100">
+                            <p class="text-sm text-slate-500 font-medium">ตอนที่ 2 (จับคู่)</p>
+                            <p class="text-xl font-bold text-slate-800 mt-1"><span id="resPart2">0</span> / 10</p>
+                        </div>
+                        <div class="bg-purple-50/60 p-3.5 rounded-2xl border border-purple-100">
+                            <p class="text-sm text-slate-500 font-medium">ตอนที่ 3 (เติมคำ)</p>
+                            <p class="text-xl font-bold text-slate-800 mt-1"><span id="resPart3">0</span> / 5</p>
+                        </div>
+                    </div>
+
+                    <!-- รหัสยืนยันการส่ง (Verification Code) -->
+                    <div class="text-center pt-2">
+                        <p class="text-xs text-slate-400">รหัสยืนยันการบันทึกผล: <span id="resVerifyCode" class="font-mono font-semibold text-slate-500"></span></p>
+                    </div>
+                </div>
+
+                <!-- คำแนะนำการแคปหน้าจอ -->
+                <div class="bg-pastelPink-100/70 p-4 text-center border-t border-pastelPink-200">
+                    <p class="text-pastelPink-600 font-bold text-base sm:text-lg">
+                        <i class="fa-solid fa-camera mr-2"></i> กรุณาแคปหน้าจอ (Screenshot) หน้านี้ส่งให้คุณครูประจำวิชา
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- สคริปต์จัดการระบบข้อสอบและการตรวจสอบ -->
+    <script>
+        // ==========================================
+        // 1. คลังข้อสอบทั้งหมด 40 ข้อ (บทที่ 2)
+        // ==========================================
+        const examData = {
+            // ตอนที่ 1: ข้อสอบแบบเลือกตอบ 25 ข้อ
+            part1: [
+                {
+                    id: 1,
+                    question: "What is the primary purpose of 'Deepening Understanding' when reading a passage?",
+                    options: [
+                        "To read as fast as possible without stopping",
+                        "To analyze hidden meanings, main ideas, and author's purpose",
+                        "To memorize every single word in the dictionary",
+                        "To skip difficult paragraphs and read only the title"
+                    ],
+                    answer: 1
+                },
+                {
+                    id: 2,
+                    question: "Where is the 'Main Idea' of a paragraph most commonly located?",
+                    options: [
+                        "Only in the footnotes",
+                        "In the first sentence (Topic Sentence) or the concluding sentence",
+                        "In the middle of a list of examples",
+                        "It is never written in any paragraph"
+                    ],
+                    answer: 1
+                },
+                {
+                    id: 3,
+                    question: "Which reading technique is best used when looking for a specific date or number in a text?",
+                    options: [
+                        "Scanning",
+                        "Skimming",
+                        "Translating word-by-word",
+                        "Summarizing"
+                    ],
+                    answer: 0
+                },
+                {
+                    id: 4,
+                    question: "Read the sentence: 'Unlike his gregarious brother who loves parties, Tom is very shy and quiet.' What does 'gregarious' mean?",
+                    options: [
+                        "Sociable and outgoing",
+                        "Angry and aggressive",
+                        "Tired and sleepy",
+                        "Shy and lonely"
+                    ],
+                    answer: 0
+                },
+                {
+                    id: 5,
+                    question: "Which transition word signals a 'Contrast' context clue?",
+                    options: [
+                        "For example",
+                        "In other words",
+                        "However",
+                        "Furthermore"
+                    ],
+                    answer: 2
+                },
+                {
+                    id: 6,
+                    question: "What does 'Making an Inference' mean in reading comprehension?",
+                    options: [
+                        "Copying the first sentence of the text",
+                        "Drawing a logical conclusion using text clues and background knowledge",
+                        "Counting how many adjectives are in the story",
+                        "Ignoring the author's tone and attitude"
+                    ],
+                    answer: 1
+                },
+                {
+                    id: 7,
+                    question: "Choose the correct word: 'The scientist collected enough ______ to prove that her hypothesis was correct.'",
+                    options: [
+                        "evidence",
+                        "perspective",
+                        "confusion",
+                        "mistake"
+                    ],
+                    answer: 0
+                },
+                {
+                    id: 8,
+                    question: "Read the sentence: 'Technology has a significant impact on modern education.' The word 'significant' is closest in meaning to ______.",
+                    options: [
+                        "minor",
+                        "important",
+                        "useless",
+                        "invisible"
+                    ],
+                    answer: 1
+                },
+                {
+                    id: 9,
+                    question: "Which sentence uses the Present Perfect tense correctly?",
+                    options: [
+                        "She has studied English for five years.",
+                        "She have studied English yesterday.",
+                        "She is study English since 2020.",
+                        "She studied English since five years."
+                    ],
+                    answer: 0
+                },
+                {
+                    id: 10,
+                    question: "Choose the correct Relative Pronoun: 'The student ______ won the reading competition is in Class 4/2.'",
+                    options: [
+                        "which",
+                        "where",
+                        "who",
+                        "whose"
+                    ],
+                    answer: 2
+                },
+                {
+                    id: 11,
+                    question: "What is the role of 'Supporting Details' in a paragraph?",
+                    options: [
+                        "To confuse the reader with unrelated topics",
+                        "To explain, prove, or give examples of the main idea",
+                        "To replace the title of the article",
+                        "To end the story abruptly"
+                    ],
+                    answer: 1
+                },
+                {
+                    id: 12,
+                    question: "Read the sentence: 'Many nocturnal animals, such as owls and bats, are active at night.' What type of context clue is used here?",
+                    options: [
+                        "Antonym clue",
+                        "Example clue",
+                        "Cause and effect clue",
+                        "Comparison clue"
+                    ],
+                    answer: 1
+                },
+                {
+                    id: 13,
+                    question: "If an author writes an article to convince readers to recycle plastic, what is the author's purpose?",
+                    options: [
+                        "To entertain",
+                        "To persuade",
+                        "To complain",
+                        "To apologize"
+                    ],
+                    answer: 1
+                },
+                {
+                    id: 14,
+                    question: "Choose the correct Passive Voice form: 'The final report ______ by the team yesterday.'",
+                    options: [
+                        "was written",
+                        "wrote",
+                        "is writing",
+                        "has write"
+                    ],
+                    answer: 0
+                },
+                {
+                    id: 15,
+                    question: "Which sentence is an example of a 'Simile'?",
+                    options: [
+                        "Her heart is gold.",
+                        "He swims like a fish in the water.",
+                        "The classroom was a battlefield.",
+                        "Life is a roller coaster."
+                    ],
+                    answer: 1
+                },
+                {
+                    id: 16,
+                    question: "[From the Passage] Who are the main characters in 'The Bamboo and the Oak Tree'?",
+                    options: [
+                        "A traveler and the wind",
+                        "The Oak tree and the Bamboo",
+                        "A lion and a mouse",
+                        "A farmer and his sons"
+                    ],
+                    answer: 1
+                },
+                {
+                    id: 17,
+                    question: "[From the Passage] Which character trait best describes the Oak tree at the beginning of the story?",
+                    options: [
+                        "Humble and patient",
+                        "Shy and fearful",
+                        "Proud and boastful",
+                        "Generous and kind"
+                    ],
+                    answer: 2
+                },
+                {
+                    id: 18,
+                    question: "[From the Passage] Look at the bold phrase: 'his trunk was a solid stone tower'. What literary device is this?",
+                    options: [
+                        "Simile",
+                        "Metaphor",
+                        "Onomatopoeia",
+                        "Antonym"
+                    ],
+                    answer: 1
+                },
+                {
+                    id: 19,
+                    question: "[From the Passage] Look at the bold phrase: 'You bend like a weak feather'. Why is this a Simile?",
+                    options: [
+                        "Because it compares two things using the word 'like'",
+                        "Because it gives human feelings to a river",
+                        "Because it states the moral of the story",
+                        "Because it describes the setting"
+                    ],
+                    answer: 0
+                },
+                {
+                    id: 20,
+                    question: "[From the Passage] Identify another Simile used in the story:",
+                    options: [
+                        "Beside a quiet river",
+                        "The Oak laughed",
+                        "as loud as thunder",
+                        "survived until morning"
+                    ],
+                    answer: 2
+                },
+                {
+                    id: 21,
+                    question: "[From the Passage] How did the Bamboo survive the violent storm?",
+                    options: [
+                        "It stood rigid and fought against the wind.",
+                        "It bowed gracefully and bent with the wind.",
+                        "It hid behind the Oak tree.",
+                        "The storm missed the valley completely."
+                    ],
+                    answer: 1
+                },
+                {
+                    id: 22,
+                    question: "[From the Passage] What is the main 'Theme' (moral lesson) of this fable?",
+                    options: [
+                        "Being tall is better than being short.",
+                        "Flexibility and humility help us survive difficult times, while pride leads to downfall.",
+                        "Storms always destroy every tree in the forest.",
+                        "Rivers are dangerous places to live."
+                    ],
+                    answer: 1
+                },
+                {
+                    id: 23,
+                    question: "What is the difference between a 'Simile' and a 'Metaphor'?",
+                    options: [
+                        "A Simile uses 'like' or 'as' to compare, whereas a Metaphor states one thing IS another.",
+                        "A Simile is only used in non-fiction, while a Metaphor is used in math.",
+                        "A Metaphor always uses 'as...as', while a Simile never compares anything.",
+                        "There is no difference between them."
+                    ],
+                    answer: 0
+                },
+                {
+                    id: 24,
+                    question: "Which statement is an 'Opinion' rather than a 'Fact'?",
+                    options: [
+                        "Water boils at 100 degrees Celsius at sea level.",
+                        "Thailand is located in Southeast Asia.",
+                        "Fables are the most enjoyable type of literature to read.",
+                        "There are 24 hours in a day."
+                    ],
+                    answer: 2
+                },
+                {
+                    id: 25,
+                    question: "In literature, what is a 'Protagonist'?",
+                    options: [
+                        "The main character around whom the story revolves",
+                        "The time and place where the story happens",
+                        "A comparison using 'like' or 'as'",
+                        "The last sentence of a poem"
+                    ],
+                    answer: 0
+                }
+            ],
+
+            // ตอนที่ 2: ข้อสอบแบบจับคู่ 10 ข้อ (ข้อ 26 - 35)
+            part2Options: [
+                { key: "A", text: "Comparing two things using 'like' or 'as' (อุปมา)" },
+                { key: "B", text: "Comparing two things directly without 'like' or 'as' (อุปลักษณ์)" },
+                { key: "C", text: "The central message, moral, or lesson of a story (แก่นเรื่อง)" },
+                { key: "D", text: "A person, animal, or figure in a literary work (ตัวละคร)" },
+                { key: "E", text: "To examine something in detail in order to understand it better (วิเคราะห์)" },
+                { key: "F", text: "Hints within a sentence that help define an unfamiliar word (บริบทแวดล้อม)" },
+                { key: "G", text: "Reading quickly to get the general overview of a text (การอ่านแบบคร่าวๆ)" },
+                { key: "H", text: "Information or facts that help prove whether something is true (หลักฐาน)" },
+                { key: "I", text: "A way of thinking about or regarding something (มุมมอง/ทัศนคติ)" },
+                { key: "J", text: "Reading rapidly in order to find specific facts or numbers (การอ่านหาข้อมูลเฉพาะ)" }
+            ],
+            part2: [
+                { id: 26, term: "Simile (n.)", answer: "A" },
+                { id: 27, term: "Metaphor (n.)", answer: "B" },
+                { id: 28, term: "Theme (n.)", answer: "C" },
+                { id: 29, term: "Character (n.)", answer: "D" },
+                { id: 30, term: "Analyze (v.)", answer: "E" },
+                { id: 31, term: "Context Clues (n.)", answer: "F" },
+                { id: 32, term: "Skimming (n.)", answer: "G" },
+                { id: 33, term: "Scanning (n.)", answer: "J" },
+                { id: 34, term: "Perspective (n.)", answer: "I" },
+                { id: 35, term: "Evidence (n.)", answer: "H" }
+            ],
+
+            // ตอนที่ 3: ข้อสอบแบบเติมคำ 5 ข้อ (ข้อ 36 - 40)
+            part3WordBank: ["simile", "metaphor", "theme", "character", "inference"],
+            part3: [
+                {
+                    id: 36,
+                    before: "The sentence 'Her voice is music to my ears' is an example of a ",
+                    after: " because it compares her voice directly to music without using 'like' or 'as'.",
+                    answer: "metaphor"
+                },
+                {
+                    id: 37,
+                    before: "In the story, the brave young girl is the main ",
+                    after: " who solves the mystery.",
+                    answer: "character"
+                },
+                {
+                    id: 38,
+                    before: "Saying 'He is as brave as a lion' uses a ",
+                    after: " to describe his courage.",
+                    answer: "simile"
+                },
+                {
+                    id: 39,
+                    before: "The central ",
+                    after: " of the fable 'The Tortoise and the Hare' is that slow and steady wins the race.",
+                    answer: "theme"
+                },
+                {
+                    id: 40,
+                    before: "When the author does not state the answer directly, readers must make an ",
+                    after: " using clues from the text.",
+                    answer: "inference"
+                }
+            ]
+        };
+
+        // ==========================================
+        // 2. ตัวแปรสถานะและการจัดการ LocalStorage
+        // ==========================================
+        const STORAGE_PREFIX = "unit2_exam_m4_record_";
+        let currentStudent = null;
+
+        // ฟังก์ชันสร้าง Key เฉพาะตัวของนักเรียน (ชื่อ + ชั้น + เลขที่) เพื่อป้องกันการทำซ้ำ
+        function getStudentStorageKey(name, studentClass, number) {
+            const cleanName = name.trim().toLowerCase().replace(/\s+/g, '');
+            const cleanClass = studentClass.trim();
+            const cleanNum = parseInt(number, 10).toString();
+            return `${STORAGE_PREFIX}${cleanClass}_${cleanNum}_${cleanName}`;
+        }
+
+        // ฟังก์ชันตรวจสอบว่านักเรียนคนนี้ (หรือเลขที่นี้ในห้องนี้) เคยทำข้อสอบไปแล้วหรือยัง
+        function checkExistingSubmission(name, studentClass, number) {
+            // ตรวจสอบจาก Key ตรงตัว (ชื่อ+ห้อง+เลขที่)
+            const exactKey = getStudentStorageKey(name, studentClass, number);
+            const exactRecord = localStorage.getItem(exactKey);
+            if (exactRecord) {
+                return JSON.parse(exactRecord);
+            }
+
+            // ตรวจสอบเพิ่มเติมในกรณีที่ห้องเดียวกัน เลขที่เดียวกัน (ป้องกันการเปลี่ยนชื่อเล็กน้อยเพื่อสอบซ้ำ)
+            const classNumPrefix = `${STORAGE_PREFIX}${studentClass.trim()}_${parseInt(number, 10)}_`;
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key && key.startsWith(classNumPrefix)) {
+                    return JSON.parse(localStorage.getItem(key));
+                }
+            }
+            return null;
+        }
+
+        // ==========================================
+        // 3. ฟังก์ชันแสดง Modal แจ้งเตือน (แทน alert/confirm)
+        // ==========================================
+        function showModal({ title, message, type = "info", confirmText = "ตกลง", cancelText = null, onConfirm = null }) {
+            const modal = document.getElementById("customModal");
+            const modalIcon = document.getElementById("modalIcon");
+            const modalTitle = document.getElementById("modalTitle");
+            const modalMessage = document.getElementById("modalMessage");
+            const modalActions = document.getElementById("modalActions");
+
+            modalTitle.textContent = title;
+            modalMessage.textContent = message;
+
+            // ตั้งค่าไอคอนตามประเภท
+            if (type === "warning") {
+                modalIcon.className = "w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl bg-amber-100 text-amber-500";
+                modalIcon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+            } else if (type === "error") {
+                modalIcon.className = "w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl bg-rose-100 text-rose-500";
+                modalIcon.innerHTML = '<i class="fa-solid fa-lock"></i>';
+            } else if (type === "success") {
+                modalIcon.className = "w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl bg-emerald-100 text-emerald-500";
+                modalIcon.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+            } else {
+                modalIcon.className = "w-16 h-16 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl bg-pastelBlue-100 text-pastelBlue-500";
+                modalIcon.innerHTML = '<i class="fa-solid fa-circle-info"></i>';
+            }
+
+            modalActions.innerHTML = "";
+
+            if (cancelText) {
+                const cancelBtn = document.createElement("button");
+                cancelBtn.type = "button";
+                cancelBtn.className = "w-full sm:w-1/2 py-3 px-5 rounded-2xl border-2 border-slate-200 text-slate-600 font-semibold text-lg hover:bg-slate-50 transition";
+                cancelBtn.textContent = cancelText;
+                cancelBtn.onclick = () => {
+                    modal.classList.add("hidden");
+                    modal.classList.remove("flex");
+                };
+                modalActions.appendChild(cancelBtn);
+            }
+
+            const confirmBtn = document.createElement("button");
+            confirmBtn.type = "button";
+            confirmBtn.className = cancelText 
+                ? "w-full sm:w-1/2 py-3 px-5 rounded-2xl bg-gradient-to-r from-pastelPink-400 to-pastelBlue-400 text-white font-semibold text-lg shadow-md hover:opacity-95 transition"
+                : "w-full py-3 px-6 rounded-2xl bg-gradient-to-r from-pastelPink-400 to-pastelBlue-400 text-white font-semibold text-lg shadow-md hover:opacity-95 transition";
+            confirmBtn.textContent = confirmText;
+            confirmBtn.onclick = () => {
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+                if (onConfirm) onConfirm();
+            };
+            modalActions.appendChild(confirmBtn);
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        // ==========================================
+        // 4. สร้างข้อสอบลงบนหน้าเว็บ (Render Questions)
+        // ==========================================
+        function renderExam() {
+            // Render ตอนที่ 1 (25 ข้อ)
+            const part1Container = document.getElementById("part1Container");
+            part1Container.innerHTML = examData.part1.map((q) => `
+                <div class="p-5 rounded-2xl bg-white border border-pastelPink-100 shadow-sm hover:border-pastelPink-300 transition" id="qbox_${q.id}">
+                    <p class="font-bold text-slate-800 readable-text mb-4">
+                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-pastelPink-100 text-pastelPink-600 font-bold text-base mr-2">${q.id}</span>
+                        ${q.question}
+                    </p>
+                    <div class="grid grid-cols-1 gap-3 pl-0 sm:pl-10">
+                        ${q.options.map((opt, idx) => `
+                            <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-pastelPink-50/60 transition has-[:checked]:bg-pastelPink-50 has-[:checked]:border-pastelPink-400">
+                                <input type="radio" name="q_${q.id}" value="${idx}" class="mt-1.5 w-5 h-5 text-pastelPink-500 focus:ring-pastelPink-400 exam-input">
+                                <span class="text-slate-700 readable-text">${String.fromCharCode(65 + idx)}. ${opt}</span>
+                            </label>
+                        `).join("")}
+                    </div>
+                </div>
+            `).join("");
+
+            // Render กล่องตัวเลือกตอนที่ 2 (A - J)
+            const matchingLegend = document.getElementById("matchingOptionsLegend");
+            matchingLegend.innerHTML = examData.part2Options.map(opt => `
+                <div class="bg-white p-3 rounded-xl border border-pastelBlue-100 flex items-start gap-2.5">
+                    <span class="shrink-0 w-7 h-7 rounded-lg bg-pastelBlue-500 text-white font-bold flex items-center justify-center text-sm">${opt.key}</span>
+                    <span class="text-slate-700">${opt.text}</span>
+                </div>
+            `).join("");
+
+            // Render ตอนที่ 2 (ข้อ 26 - 35)
+            const part2Container = document.getElementById("part2Container");
+            part2Container.innerHTML = examData.part2.map((q) => `
+                <div class="p-4 sm:p-5 rounded-2xl bg-white border border-pastelBlue-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4" id="qbox_${q.id}">
+                    <div class="flex items-center gap-3">
+                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-pastelBlue-100 text-pastelBlue-600 font-bold text-base shrink-0">${q.id}</span>
+                        <span class="font-bold text-slate-800 text-lg">${q.term}</span>
+                    </div>
+                    <div class="sm:w-64">
+                        <select name="q_${q.id}" class="w-full px-4 py-3 rounded-xl border-2 border-pastelBlue-200 focus:border-pastelPink-400 focus:outline-none text-base font-medium bg-pastelBlue-50/30 exam-input">
+                            <option value="">-- เลือกคำตอบ (A - J) --</option>
+                            ${examData.part2Options.map(opt => `
+                                <option value="${opt.key}">ข้อ ${opt.key} (${opt.text.split('(')[1]?.replace(')', '') || opt.key})</option>
+                            `).join("")}
+                        </select>
+                    </div>
+                </div>
+            `).join("");
+
+            // Render คลังคำศัพท์ตอนที่ 3
+            const wordBankContainer = document.getElementById("wordBankContainer");
+            wordBankContainer.innerHTML = examData.part3WordBank.map(word => `
+                <button type="button" onclick="copyWordToClipboard('${word}', this)" 
+                    class="px-4 py-2 rounded-xl bg-white border-2 border-pastelPink-200 text-slate-800 font-bold text-base hover:bg-pastelPink-100 hover:border-pastelPink-400 transition shadow-sm flex items-center gap-2">
+                    <span>${word}</span>
+                    <i class="fa-regular fa-copy text-xs text-pastelPink-400"></i>
+                </button>
+            `).join("");
+
+            // Render ตอนที่ 3 (ข้อ 36 - 40)
+            const part3Container = document.getElementById("part3Container");
+            part3Container.innerHTML = examData.part3.map((q) => `
+                <div class="p-5 rounded-2xl bg-white border border-purple-100 shadow-sm" id="qbox_${q.id}">
+                    <div class="flex items-start gap-3 readable-text text-slate-800">
+                        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-purple-100 text-purple-600 font-bold text-base shrink-0 mt-0.5">${q.id}</span>
+                        <div class="leading-loose">
+                            <span>${q.before}</span>
+                            <input type="text" name="q_${q.id}" placeholder="พิมพ์คำศัพท์..." autocomplete="off"
+                                class="mx-1 px-3 py-1.5 w-44 sm:w-52 rounded-xl border-2 border-purple-200 focus:border-pastelPink-400 focus:outline-none text-center font-bold text-pastelBlue-600 bg-purple-50/30 exam-input">
+                            <span>${q.after}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+
+            // ผูก Event นับจำนวนข้อที่ทำแล้วแบบ Real-time
+            document.querySelectorAll(".exam-input").forEach(el => {
+                el.addEventListener("change", updateProgress);
+                el.addEventListener("input", updateProgress);
+            });
+        }
+
+        // ฟังก์ชันคัดลอกคำศัพท์ในคลังคำศัพท์
+        function copyWordToClipboard(word, btnElement) {
+            const tempInput = document.createElement("input");
+            tempInput.value = word;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            const originalHTML = btnElement.innerHTML;
+            btnElement.innerHTML = `<span class="text-emerald-600">${word}</span> <i class="fa-solid fa-check text-xs text-emerald-500"></i>`;
+            setTimeout(() => {
+                btnElement.innerHTML = originalHTML;
+            }, 1000);
+        }
+
+        // ฟังก์ชันอัปเดตแถบความคืบหน้า (ทำแล้วกี่ข้อจาก 40 ข้อ)
+        function updateProgress() {
+            let answered = 0;
+
+            // ตรวจตอนที่ 1
+            examData.part1.forEach(q => {
+                if (document.querySelector(`input[name="q_${q.id}"]:checked`)) answered++;
+            });
+
+            // ตรวจตอนที่ 2
+            examData.part2.forEach(q => {
+                const val = document.querySelector(`select[name="q_${q.id}"]`)?.value;
+                if (val && val.trim() !== "") answered++;
+            });
+
+            // ตรวจตอนที่ 3
+            examData.part3.forEach(q => {
+                const val = document.querySelector(`input[name="q_${q.id}"]`)?.value;
+                if (val && val.trim() !== "") answered++;
+            });
+
+            document.getElementById("answeredCount").textContent = answered;
+            const percent = Math.round((answered / 40) * 100);
+            document.getElementById("progressBar").style.width = `${percent}%`;
+        }
+
+        // ==========================================
+        // 5. การตรวจสอบข้อมูลนักเรียน & เริ่มทำข้อสอบ
+        // ==========================================
+        const nameInput = document.getElementById("studentName");
+        const classInput = document.getElementById("studentClass");
+        const numberInput = document.getElementById("studentNumber");
+        const alreadyTakenBox = document.getElementById("alreadyTakenBox");
+        let foundExistingRecord = null;
+
+        function liveCheckStudent() {
+            const name = nameInput.value.trim();
+            const sClass = classInput.value;
+            const num = numberInput.value;
+
+            if (sClass && num) {
+                const existing = checkExistingSubmission(name || "unknown", sClass, num);
+                if (existing) {
+                    foundExistingRecord = existing;
+                    alreadyTakenBox.classList.remove("hidden");
+                    alreadyTakenBox.classList.add("flex");
+                    return;
+                }
+            }
+            foundExistingRecord = null;
+            alreadyTakenBox.classList.add("hidden");
+            alreadyTakenBox.classList.remove("flex");
+        }
+
+        nameInput.addEventListener("input", liveCheckStudent);
+        classInput.addEventListener("change", liveCheckStudent);
+        numberInput.addEventListener("input", liveCheckStudent);
+
+        // ปุ่มดูผลคะแนนเดิมหากเคยทำไปแล้ว
+        document.getElementById("viewPreviousScoreBtn").addEventListener("click", () => {
+            if (foundExistingRecord) {
+                displayScoreCard(foundExistingRecord);
+            }
+        });
+
+        // ปุ่มเริ่มทำแบบทดสอบ
+        document.getElementById("startExamBtn").addEventListener("click", () => {
+            const name = nameInput.value.trim();
+            const sClass = classInput.value;
+            const num = numberInput.value.trim();
+
+            if (!name || !sClass || !num) {
+                showModal({
+                    title: "กรุณากรอกข้อมูลให้ครบถ้วน",
+                    message: "กรุณากรอก ชื่อ-นามสกุล เลือกระดับชั้น (4/1 - 4/5) และเลขที่ให้เรียบร้อยก่อนเริ่มทำข้อสอบ",
+                    type: "warning"
+                });
+                return;
+            }
+
+            // ตรวจสอบอีกครั้งว่าเคยทำข้อสอบไปหรือยัง
+            const existing = checkExistingSubmission(name, sClass, num);
+            if (existing) {
+                showModal({
+                    title: "ไม่สามารถทำข้อสอบซ้ำได้",
+                    message: `นักเรียนชั้น ม.${existing.studentClass} เลขที่ ${existing.studentNumber} (${existing.studentName}) ได้ส่งข้อสอบไปแล้ว ระบบจะแสดงใบรายงานผลคะแนนเดิมให้ทันที`,
+                    type: "error",
+                    confirmText: "ดูใบคะแนนเดิม",
+                    onConfirm: () => displayScoreCard(existing)
+                });
+                return;
+            }
+
+            // บันทึกข้อมูลผู้สอบปัจจุบันและเปลี่ยนหน้าไปยังข้อสอบ
+            currentStudent = {
+                studentName: name,
+                studentClass: sClass,
+                studentNumber: parseInt(num, 10)
+            };
+
+            document.getElementById("badgeText").textContent = `${currentStudent.studentName} | ม.${currentStudent.studentClass} เลขที่ ${currentStudent.studentNumber}`;
+            document.getElementById("studentBadge").classList.remove("hidden");
+            document.getElementById("studentBadge").classList.add("flex");
+
+            document.getElementById("step1Section").classList.add("hidden");
+            document.getElementById("step2Section").classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        // ==========================================
+        // 6. การตรวจให้คะแนนและการส่งข้อสอบ
+        // ==========================================
+        document.getElementById("examForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            // ตรวจสอบว่าทำครบทุกข้อหรือยัง
+            let unansweredList = [];
+            examData.part1.forEach(q => {
+                if (!document.querySelector(`input[name="q_${q.id}"]:checked`)) unansweredList.push(q.id);
+            });
+            examData.part2.forEach(q => {
+                if (!document.querySelector(`select[name="q_${q.id}"]`).value) unansweredList.push(q.id);
+            });
+            examData.part3.forEach(q => {
+                if (!document.querySelector(`input[name="q_${q.id}"]`).value.trim()) unansweredList.push(q.id);
+            });
+
+            if (unansweredList.length > 0) {
+                showModal({
+                    title: "ยังทำข้อสอบไม่ครบทุกข้อ",
+                    message: `คุณยังไม่ได้ตอบคำถามจำนวน ${unansweredList.length} ข้อ (เช่น ข้อที่ ${unansweredList.slice(0, 5).join(", ")}${unansweredList.length > 5 ? "..." : ""}) กรุณาตอบให้ครบทั้ง 40 ข้อก่อนกดส่ง`,
+                    type: "warning",
+                    onConfirm: () => {
+                        const firstUnanswered = document.getElementById(`qbox_${unansweredList[0]}`);
+                        if (firstUnanswered) {
+                            firstUnanswered.scrollIntoView({ behavior: "smooth", block: "center" });
+                        }
+                    }
+                });
+                return;
+            }
+
+            // ยืนยันการส่งคำตอบครั้งเดียว
+            showModal({
+                title: "ยืนยันการส่งกระดาษคำตอบ?",
+                message: "เมื่อกดยืนยันแล้ว ระบบจะตรวจคะแนนทันที และคุณจะไม่สามารถกลับมาแก้ไขหรือทำข้อสอบซ้ำได้อีก",
+                type: "info",
+                confirmText: "ยืนยันส่งข้อสอบ",
+                cancelText: "กลับไปทบทวน",
+                onConfirm: processAndSaveExam
+            });
+        });
+
+        function processAndSaveExam() {
+            let scorePart1 = 0;
+            let scorePart2 = 0;
+            let scorePart3 = 0;
+
+            // ตรวจตอนที่ 1 (25 ข้อ)
+            examData.part1.forEach(q => {
+                const selected = document.querySelector(`input[name="q_${q.id}"]:checked`);
+                if (selected && parseInt(selected.value, 10) === q.answer) {
+                    scorePart1++;
+                }
+            });
+
+            // ตรวจตอนที่ 2 (10 ข้อ)
+            examData.part2.forEach(q => {
+                const selected = document.querySelector(`select[name="q_${q.id}"]`).value;
+                if (selected === q.answer) {
+                    scorePart2++;
+                }
+            });
+
+            // ตรวจตอนที่ 3 (5 ข้อ)
+            examData.part3.forEach(q => {
+                const typed = document.querySelector(`input[name="q_${q.id}"]`).value.trim().toLowerCase();
+                if (typed === q.answer.toLowerCase()) {
+                    scorePart3++;
+                }
+            });
+
+            const totalScore = scorePart1 + scorePart2 + scorePart3;
+            const now = new Date();
+            const timestampStr = now.toLocaleDateString("th-TH", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit"
+            }) + " น.";
+
+            const verifyCode = `U2-${currentStudent.studentClass.replace('/', '')}-${currentStudent.studentNumber}-${Math.random().toString(36).substring(2, 7).toUpperCase()}`;
+
+            const resultRecord = {
+                studentName: currentStudent.studentName,
+                studentClass: currentStudent.studentClass,
+                studentNumber: currentStudent.studentNumber,
+                scorePart1,
+                scorePart2,
+                scorePart3,
+                totalScore,
+                timestamp: timestampStr,
+                verifyCode
+            };
+
+            // บันทึกลง LocalStorage เพื่อล็อกไม่ให้ทำซ้ำ
+            const storageKey = getStudentStorageKey(
+                currentStudent.studentName,
+                currentStudent.studentClass,
+                currentStudent.studentNumber
+            );
+            localStorage.setItem(storageKey, JSON.stringify(resultRecord));
+
+            // แสดงใบรายงานผลคะแนน
+            displayScoreCard(resultRecord);
+        }
+
+        function displayScoreCard(record) {
+            document.getElementById("resName").textContent = record.studentName;
+            document.getElementById("resClass").textContent = `มัธยมศึกษาปีที่ ${record.studentClass}`;
+            document.getElementById("resNumber").textContent = `เลขที่ ${record.studentNumber}`;
+            document.getElementById("resTimestamp").textContent = record.timestamp;
+
+            document.getElementById("resTotalScore").textContent = record.totalScore;
+            document.getElementById("resPart1").textContent = record.scorePart1;
+            document.getElementById("resPart2").textContent = record.scorePart2;
+            document.getElementById("resPart3").textContent = record.scorePart3;
+            document.getElementById("resVerifyCode").textContent = record.verifyCode;
+
+            const badge = document.getElementById("resGradeBadge");
+            if (record.totalScore >= 32) {
+                badge.textContent = "ระดับดีเยี่ยม (Excellent)";
+                badge.className = "inline-block mt-2 px-5 py-1.5 rounded-full text-base font-bold bg-emerald-100 text-emerald-700";
+            } else if (record.totalScore >= 24) {
+                badge.textContent = "ผ่านเกณฑ์การประเมิน (Passed)";
+                badge.className = "inline-block mt-2 px-5 py-1.5 rounded-full text-base font-bold bg-sky-100 text-sky-700";
+            } else {
+                badge.textContent = "บันทึกคะแนนเรียบร้อยแล้ว (Completed)";
+                badge.className = "inline-block mt-2 px-5 py-1.5 rounded-full text-base font-bold bg-pastelPink-100 text-pastelPink-600";
+            }
+
+            document.getElementById("step1Section").classList.add("hidden");
+            document.getElementById("step2Section").classList.add("hidden");
+            document.getElementById("step3Section").classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // เริ่มต้นสร้างข้อสอบเมื่อโหลดหน้าเว็บเสร็จ
+        window.addEventListener("DOMContentLoaded", renderExam);
+    </script>
+</body>
+</html>
